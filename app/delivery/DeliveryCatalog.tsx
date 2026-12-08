@@ -2,16 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import menu from "./delivery-menu.json";
+import { useCallback, useMemo, useState } from "react";
+import type { DeliveryOffer, DeliveryOption, DeliveryProduct, DeliveryTier } from "./deliveryCatalog";
 import ProductDetailsDrawer from "./ProductDetailsDrawer";
 
-type Option = { key: string; label: string; price: number };
-type Offer = { kind: "prime_time" | "multi_ounce"; title?: string; quantity?: number; price?: number; weight?: string; bonus?: string; perUnitPrice?: number; totalPrice?: number; label: string };
-type Tier = "SHREDS" | "Budget" | "BC Premium" | "CRAFTS" | "Exotics";
-type Product = { publicProductId: string; name: string; tier: Tier; category: string; strain: string; thc: string; effects: string[]; description: string | null; images: string[]; priceOptions: Option[]; offers?: Offer[] };
+type Option = DeliveryOption;
+type Offer = DeliveryOffer;
+type Tier = DeliveryTier;
+type Product = DeliveryProduct;
 type TierFilter = "ALL" | Tier;
-const bundledProducts = menu.products as Product[];
 const tierFilters: TierFilter[] = ["ALL", "Exotics", "CRAFTS", "BC Premium", "Budget", "SHREDS"];
 const tierDisplayOrder: Tier[] = ["Exotics", "CRAFTS", "BC Premium", "Budget", "SHREDS"];
 
@@ -84,25 +83,11 @@ function ProductPricing({ product }: { product: Product }) {
   );
 }
 
-export default function Catalog() {
-  const [products, setProducts] = useState<Product[]>(bundledProducts);
+export default function Catalog({ products }: { products: Product[] }) {
   const [activeTier, setActiveTier] = useState<TierFilter>("ALL");
   const [search, setSearch] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const closeDetails = useCallback(() => setSelectedProduct(null), []);
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch("https://milestone-1-demo.vercel.app/api/catalog?store=FYC", { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((payload) => {
-        if (Array.isArray(payload.products) && payload.products.length >= 50
-          && payload.products.every((product: Product) => product.publicProductId && product.tier && Array.isArray(product.images))) {
-          setProducts(payload.products);
-        }
-      })
-      .catch(() => {});
-    return () => controller.abort();
-  }, []);
 
   const filtered = useMemo(() => products.filter((product) => {
     if (activeTier !== "ALL" && tier(product) !== activeTier) return false;
