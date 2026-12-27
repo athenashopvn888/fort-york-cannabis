@@ -1,0 +1,55 @@
+.banner {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  margin: 16px auto 18px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 40;
+}
+
+.link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.desktop {
+  display: none;
+}
+
+.mobile {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .banner {
+    margin: 20px auto 22px;
+    padding: 0 20px;
+  }
+
+  .desktop {
+    display: block;
+  }
+
+  .mobile {
+    display: none;
+  }
+}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import styles from "./Navbar.module.css";
 import { useCigaretteState } from "./CigaretteStateProvider";
 import { filterCigaretteEntries, isCigaretteEntry } from "../lib/siteConfig";
+import SixRedLeafTopBanner from "./SixRedLeafTopBanner";
 
 const ALL_LINKS: { href: string; label: string; featured?: boolean }[] = [
   { href: "/", label: "Home" },
@@ -30,6 +31,7 @@ export default function Navbar() {
   const showCigarettes = useCigaretteState().web;
 
   return (
+    <>
     <nav className={styles.navbar} id="main-nav">
       <div className={styles.topBar}>
         <Link href="/" className={styles.logo} style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
@@ -66,5 +68,7 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
+    <SixRedLeafTopBanner />
+    </>
   );
 }

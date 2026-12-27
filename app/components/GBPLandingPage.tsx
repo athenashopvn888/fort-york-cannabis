@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SixRedLeafTopBanner from "./SixRedLeafTopBanner";
 import styles from "./GBPLandingPage.module.css";
 import { gbpLocation, isKnown } from "../lib/gbp-location";
 import { MENU_CATALOG_CATEGORIES, MENU_CATALOG_NOTICE, MENU_SOURCE_STATE } from "../lib/menu-catalog";
@@ -71,6 +72,8 @@ export function GBPLandingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaMarkup) }}
       />
+
+      <SixRedLeafTopBanner />
 
       <header className={styles.hero}>
         <div className={styles.heroText}>
