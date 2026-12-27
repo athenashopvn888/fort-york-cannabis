@@ -4,6 +4,7 @@ import test from "node:test";
 const tvPath = readFileSync(new URL("../app/lib/mobileBottomBarPath.ts", import.meta.url), "utf8");
 
 const banner = readFileSync(new URL("../app/components/SixRedLeafTopBanner.tsx", import.meta.url), "utf8");
+const bannerConfig = readFileSync(new URL("../app/components/useSixRedLeafBannerConfig.ts", import.meta.url), "utf8");
 const navbar = readFileSync(new URL("../app/components/Navbar.tsx", import.meta.url), "utf8");
 const delivery = readFileSync(new URL("../app/delivery/DeliveryCatalog.tsx", import.meta.url), "utf8");
 const gbp = readFileSync(new URL("../app/components/GBPLandingPage.tsx", import.meta.url), "utf8");
@@ -33,8 +34,10 @@ test("banner sits below the store navbar and keeps sponsored link attributes", (
   const navClose = navbar.indexOf("</nav>");
   const bannerUse = navbar.indexOf("<SixRedLeafTopBanner");
   assert.ok(navClose > 0 && bannerUse > navClose);
-  assert.match(banner, /https:\/\/sixredleaf.com\/delivery/);
-  assert.match(banner, /href=\{HREF\}/);
+  assert.match(banner, /useSixRedLeafBannerConfig/);
+  assert.match(banner, /href=\{srl\.href\}/);
+  assert.match(bannerConfig, /https:\/\/sixredleaf.com\/delivery/);
+  assert.match(banner, /!srl\.visible/);
   assert.match(banner, /target="_blank"/);
   assert.match(banner, /rel="sponsored noopener noreferrer"/);
   assert.match(banner, /SixRedLeaf Smoke Shop - Native Smoke Delivery \(Sponsored\)/);
