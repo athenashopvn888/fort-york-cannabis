@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import type { DeliveryOffer, DeliveryOption, DeliveryProduct, DeliveryTier } from "./deliveryCatalog";
 import ProductDetailsDrawer from "./ProductDetailsDrawer";
+import SixRedLeafTopBanner from "../components/SixRedLeafTopBanner";
 
 type Option = DeliveryOption;
 type Offer = DeliveryOffer;
@@ -107,6 +108,8 @@ export default function Catalog({ products }: { products: Product[] }) {
           {tierFilters.map((item) => <button className={activeTier === item ? "active" : ""} key={item} onClick={() => setActiveTier(item)} type="button">{item === "ALL" ? "ALL" : `${item.toUpperCase()} WEED`}</button>)}
         </div>
       </header>
+
+      <SixRedLeafTopBanner />
 
       <section className="fyc-terms-ribbon" aria-labelledby="fyc-terms"><div><p>FORT YORK CANNABIS DELIVERY DETAILS</p><h2 id="fyc-terms"><span>$60 PRODUCT MINIMUM</span><span>$10 DELIVERY FEE</span><span>DELIVERY HOURS 10:00 a.m.–10:00 p.m.</span></h2></div><a href="#how-to-order">Read the ordering steps</a></section>
 
