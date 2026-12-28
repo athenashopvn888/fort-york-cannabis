@@ -58,6 +58,7 @@ export default function Footer() {
               <Link href="/info/cityplace-cannabis-dispensary">CityPlace Cannabis Dispensary</Link>
               <Link href="/info/downtown-toronto-weed-dispensary">Downtown Toronto Weed Store</Link>
               {showCigarettes ? (<Link href="/info/native-cigarettes-fort-york">Native Cigarettes Fort York</Link>) : null}
+              {showCigarettes ? (<Link href="/native-cigarettes-fort-york">Native Cigarettes on Fort York Blvd</Link>) : null}
               <Link href="/info/nicotine-vapes-fort-york">Nicotine Vapes Fort York</Link>
               <Link href="/contact">Contact</Link>
               <Link href="/faq">FAQ</Link>

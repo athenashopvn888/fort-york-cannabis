@@ -31,7 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/menu`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE}/weed-dispensary-fort-york`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/24-hour-fort-york-dispensary`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/native-cigarettes-fort-york`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE}/native-cigarettes-fort-york`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/nicotine-vape-fort-york`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/resources/clones-vs-seeds-cannabis`, lastModified: "2026-10-29", changeFrequency: "weekly", priority: 0.65 },

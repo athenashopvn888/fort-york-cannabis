@@ -48,8 +48,11 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
     menuHref: "/items/cigarettes",
     menuLabel: "Check cigarette category",
     faqs: [
-      { q: "Where can I check the current cigarette selection?", a: "Use the cigarette category before visiting because listings can change." },
+      { q: "Where can I check the current cigarette selection?", a: "Use the cigarette category before visiting because listings can change. The live product cards on this page follow the Fort York Cannabis menu loader, so listed prices and availability can change." },
       { q: "What ID is required?", a: "Adults 19+ need government-issued photo ID at the counter." },
+      { q: "Does Fort York Cannabis sell cigarettes as packs and cartons only?", a: "Yes. Cigarette sales at 38 Fort York Blvd are packs and cartons only. Adults 19+ with valid photo ID." },
+      { q: "Is the Fort York Blvd counter open 24 hours at 38 Fort York Blvd?", a: "Yes. Fort York Cannabis at 38 Fort York Blvd, Toronto, ON M5V 3Z3 is open 24 hours daily in the Fort York / CityPlace pocket of Downtown Toronto. Call 437-783-2511 if you want the hours confirmed before you leave." },
+      { q: "Can I walk in or use delivery for cigarettes near CityPlace?", a: "Walk in at 38 Fort York Blvd any hour the counter is open, which is 24 hours daily. Cannabis delivery details are on the delivery page. Call 437-783-2511 to confirm a cigarette pack or carton before you travel from CityPlace." },
     ],
   },
   vape: {
