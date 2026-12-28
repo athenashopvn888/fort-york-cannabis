@@ -40,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/resources/what-is-a-rolling-tray`, lastModified: "2026-12-01", changeFrequency: "weekly", priority: 0.65 },
     { url: `${BASE}/resources/what-is-a-torch-lighter`, lastModified: "2026-12-09", changeFrequency: "weekly", priority: 0.65 },
     { url: `${BASE}/resources/pre-roll-types-decoded-fort-york`, lastModified: "2026-12-21", changeFrequency: "weekly", priority: 0.65 },
+    { url: `${BASE}/resources/cones-vs-joints`, lastModified: "2026-12-28", changeFrequency: "weekly", priority: 0.65 },
   ];
 
   const tierPages: MetadataRoute.Sitemap = TIER_ROUTE_SLUGS.map((slug) => ({
