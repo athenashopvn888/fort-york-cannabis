@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import CigaretteSeasonalNotice from "./CigaretteSeasonalNotice";
 import Link from "next/link";
 import Navbar from "./Navbar";
@@ -6,14 +7,25 @@ import { STORE_NAP } from "../lib/storeNap";
 import type { AuthorityPage } from "../lib/authorityPages";
 import styles from "./AuthorityLanding.module.css";
 
-export default function AuthorityLanding({ page }: { page: AuthorityPage }) {
+export default function AuthorityLanding({ page, children }: { page: AuthorityPage; children?: ReactNode }) {
   const url = `${STORE_NAP.origin}${page.path}`;
+  const schemaGraph: Record<string, unknown>[] = [
+    { "@type": "WebPage", "@id": `${url}#webpage`, url, name: page.title, description: page.summary, isPartOf: { "@id": `${STORE_NAP.origin}/#website` }, about: { "@id": `${STORE_NAP.origin}/#store` } },
+    { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: page.faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) },
+  ];
+  if (page.path === "/native-cigarettes-fort-york") {
+    schemaGraph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: STORE_NAP.origin },
+        { "@type": "ListItem", position: 2, name: "Native Cigarettes Fort York", item: url },
+      ],
+    });
+  }
   const schema = {
     "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "WebPage", "@id": `${url}#webpage`, url, name: page.title, description: page.summary, isPartOf: { "@id": `${STORE_NAP.origin}/#website` }, about: { "@id": `${STORE_NAP.origin}/#store` } },
-      { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: page.faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) },
-    ],
+    "@graph": schemaGraph,
   };
 
   return (
@@ -43,6 +55,7 @@ export default function AuthorityLanding({ page }: { page: AuthorityPage }) {
             <p>Adults 19+ with government-issued photo ID.</p>
             <Link href="/visit">Map and first visit</Link>
           </aside>
+          {children}
           <section className={styles.faq}>
             <h2>Frequently asked questions</h2>
             {page.faqs.map((faq) => <details key={faq.q}><summary>{faq.q}</summary><p>{faq.a}</p></details>)}
