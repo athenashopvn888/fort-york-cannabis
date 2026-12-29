@@ -5,6 +5,7 @@ const tvPath = readFileSync(new URL("../app/lib/mobileBottomBarPath.ts", import.
 
 const banner = readFileSync(new URL("../app/components/SixRedLeafTopBanner.tsx", import.meta.url), "utf8");
 const bannerConfig = readFileSync(new URL("../app/components/useSixRedLeafBannerConfig.ts", import.meta.url), "utf8");
+const bannerResolve = readFileSync(new URL("../app/lib/sixRedLeafBannerConfig.ts", import.meta.url), "utf8");
 const navbar = readFileSync(new URL("../app/components/Navbar.tsx", import.meta.url), "utf8");
 const delivery = readFileSync(new URL("../app/delivery/DeliveryCatalog.tsx", import.meta.url), "utf8");
 const gbp = readFileSync(new URL("../app/components/GBPLandingPage.tsx", import.meta.url), "utf8");
@@ -36,7 +37,11 @@ test("banner sits below the store navbar and keeps sponsored link attributes", (
   assert.ok(navClose > 0 && bannerUse > navClose);
   assert.match(banner, /useSixRedLeafBannerConfig/);
   assert.match(banner, /href=\{srl\.href\}/);
-  assert.match(bannerConfig, /https:\/\/sixredleaf.com\/delivery/);
+  assert.match(bannerConfig, /HIDDEN_SRL_BANNER_CONFIG/);
+  assert.match(bannerConfig, /resolveSixRedLeafBannerConfig/);
+  assert.match(bannerResolve, /visible: false/);
+  assert.match(bannerResolve, /row\.enabled !== true/);
+  assert.match(bannerResolve, /https:\/\/sixredleaf.com\/delivery/);
   assert.match(banner, /!srl\.visible/);
   assert.match(banner, /target="_blank"/);
   assert.match(banner, /rel="sponsored noopener noreferrer"/);
